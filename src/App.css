@@ -1,168 +1,170 @@
+/* Gaya Dasar Aplikasi Papan Kanban Tugas Mandiri */
+
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   font-family: Arial, sans-serif;
-  background: #f4f6fb;
-  color: #263047;
+  background: #F3F4F6;
+  color: #1F2937;
 }
 
-.app-container {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 20px;
+.wadah {
+  max-width: 720px;
+  margin: 36px auto;
+  padding: 0 20px;
 }
 
-.header {
-  background: #6259c9;
-  color: white;
-  padding: 35px;
-  border-radius: 15px;
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.header h1 {
-  margin-bottom: 10px;
-}
-
-.header p {
-  font-size: 14px;
-  opacity: 0.9;
-}
-
-.form-section,
-.task-section {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  margin-bottom: 25px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-}
-
-.form-section h2,
-.task-section h2 {
+.header-app {
   margin-bottom: 20px;
-  font-size: 20px;
 }
 
-.task-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+.header-app h1 {
+  margin: 0 0 4px;
+  color: #1B365D;
+  font-size: 26px;
 }
 
-.form-group {
+.header-app p {
+  margin: 0;
+  color: #6B7280;
+  font-size: 14px;
+}
+
+.kartu {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.kartu h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  color: #1B365D;
+}
+
+.baris {
   display: flex;
-  flex-direction: column;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
-.form-group label {
-  font-weight: bold;
+.input, .select {
+  padding: 10px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
   font-size: 14px;
 }
 
-.form-group input,
-.form-group select {
-  padding: 12px;
-  border: 1px solid #d9dce7;
-  border-radius: 7px;
-  font-size: 14px;
+.input {
+  flex: 1;
+  min-width: 220px;
 }
 
-.form-group small {
-  color: #85899a;
-  text-align: right;
-}
-
-.task-form button {
-  padding: 13px;
+.tombol {
+  padding: 10px 16px;
   border: none;
-  border-radius: 7px;
-  background: #6259c9;
-  color: white;
+  border-radius: 6px;
+  background: #1B365D;
+  color: #FFF;
   font-weight: bold;
   cursor: pointer;
+  font-size: 14px;
 }
 
-.task-form button:disabled {
-  background: #b9b6dc;
+.tombol:disabled {
+  background: #9CA3AF;
   cursor: not-allowed;
 }
 
-.task-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.tombol-filter {
+  background: #E5E7EB;
+  color: #374151;
+  padding: 6px 12px;
+  font-size: 13px;
 }
 
-.task-card {
-  border: 1px solid #e5e7ef;
-  border-radius: 9px;
-  padding: 15px;
+.tombol-filter.aktif {
+  background: #1B365D;
+  color: #FFFFFF;
+}
+
+.tombol-hapus {
+  background: #DC2626;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.daftar-tugas {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.item-tugas {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #E5E7EB;
 }
 
-.task-card h3 {
-  font-size: 15px;
-  font-weight: 500;
+.item-tugas .judul-tugas {
+  flex: 1;
+  font-size: 14px;
 }
 
-.priority {
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
+.item-tugas .selesai {
+  text-decoration: line-through;
+  color: #9CA3AF;
+}
+
+.badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
   font-weight: bold;
 }
 
-.priority.tinggi {
-  background: #ffe1e1;
-  color: #c03939;
+.badge-Tinggi {
+  background: #FEE2E2;
+  color: #991B1B;
 }
 
-.priority.sedang {
-  background: #fff0c2;
-  color: #9b7300;
+.badge-Sedang {
+  background: #FEF3C7;
+  color: #92400E;
 }
 
-.priority.rendah {
-  background: #d9f5e4;
-  color: #25834b;
+.badge-Rendah {
+  background: #DCFCE7;
+  color: #166534;
 }
 
-.empty-message {
-  color: #85899a;
-  font-size: 14px;
-  text-align: center;
-  padding: 20px;
-}
-
-footer {
-  text-align: center;
-  color: #85899a;
+.galat {
+  color: #DC2626;
   font-size: 12px;
-  padding: 20px;
+  margin: 6px 0 0;
+}
+
+.kosong {
+  text-align: center;
+  color: #6B7280;
+  font-style: italic;
+  padding: 16px 0;
 }
 
 @media (max-width: 600px) {
-  .app-container {
-    margin: 15px auto;
-    padding: 12px;
+  .wadah {
+    margin: 20px auto;
   }
 
-  .header {
-    padding: 25px 15px;
-  }
-
-  .task-card {
-    align-items: flex-start;
-    flex-direction: column;
+  .item-tugas {
+    flex-wrap: wrap;
   }
 }
