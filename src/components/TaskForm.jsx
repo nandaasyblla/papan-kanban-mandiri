@@ -1,45 +1,41 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 function TaskForm({ onAddTask }) {
-  const [title, setTitle] = useState('');
-  const [priority, setPriority] = useState('Sedang');
+  const [title, setTitle] = useState("");
+  const [priority, setPriority] = useState("Sedang");
+
+  const terlaluPanjang = title.length > 60;
+  const tidakValid = title.trim() === "" || terlaluPanjang;
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!title.trim() || title.length > 60) return;
+    if (tidakValid) return;
 
-    const newTask = {
+    onAddTask({
       id: Date.now(),
       title: title.trim(),
       priority,
-      completed: false
-    };
+      completed: false,
+    });
 
-    onAddTask(newTask);
-    setTitle('');
-    setPriority('Sedang');
+    setTitle("");
+    setPriority("Sedang");
   };
 
   return (
-    <form className="task-form" onSubmit={handleSubmit}>
-      <div className="form-group">
-        <label htmlFor="title">Nama Tugas</label>
+    <form onSubmit={handleSubmit}>
+      <div className="baris">
         <input
-          id="title"
+          className="input"
           type="text"
-          placeholder="Masukkan judul tugas..."
+          placeholder="Tulis tugas baru (maks. 60 karakter)..."
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          maxLength={60}
         />
-        <small>{title.length}/60 karakter</small>
-      </div>
 
-      <div className="form-group">
-        <label htmlFor="priority">Prioritas</label>
         <select
-          id="priority"
+          className="select"
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
         >
@@ -47,14 +43,17 @@ function TaskForm({ onAddTask }) {
           <option value="Sedang">Sedang</option>
           <option value="Tinggi">Tinggi</option>
         </select>
+
+        <button className="tombol" type="submit" disabled={tidakValid}>
+          Tambah
+        </button>
       </div>
 
-      <button
-        type="submit"
-        disabled={!title.trim() || title.length > 60}
-      >
-        + Tambahkan Tugas
-      </button>
+      {terlaluPanjang && (
+        <p className="galat">
+          Judul tugas maksimal 60 karakter ({title.length}/60).
+        </p>
+      )}
     </form>
   );
 }

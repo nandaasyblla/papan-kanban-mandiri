@@ -1,11 +1,22 @@
-import { useEffect, useState } from 'react';
-import TaskForm from './components/TaskForm.jsx';
+import { useState, useEffect } from 'react';
 import './App.css';
+import TaskForm from './components/TaskForm';
+import TaskList from './components/TaskList';
 
 function App() {
   const [tasks, setTasks] = useState(() => {
-    const savedTasks = localStorage.getItem('kanban-mandiri-tasks');
-    return savedTasks ? JSON.parse(savedTasks) : [];
+    const saved = localStorage.getItem('kanban-mandiri-tasks');
+
+    return saved
+      ? JSON.parse(saved)
+      : [
+          {
+            id: 1,
+            title: 'Contoh Tugas Awal dari PRD',
+            priority: 'Tinggi',
+            completed: false
+          }
+        ];
   });
 
   useEffect(() => {
@@ -19,44 +30,40 @@ function App() {
     setTasks([...tasks, newTask]);
   };
 
+  const handleToggleTask = (id) => {
+    setTasks(
+      tasks.map((t) =>
+        t.id === id
+          ? { ...t, completed: !t.completed }
+          : t
+      )
+    );
+  };
+
+  const handleDeleteTask = (id) => {
+    setTasks(tasks.filter((t) => t.id !== id));
+  };
+
   return (
-    <div className="app-container">
-      <header className="header">
-        <h1>My Kanban Board</h1>
-        <p>Kelola tugas praktikum dengan lebih mudah dan teratur.</p>
+    <div className="wadah">
+      <header className="header-app">
+        <h1>Papan Kanban Tugas Mandiri</h1>
+        <p>Spec-Driven Vibe Coding, GitHub Workflow & Vercel</p>
       </header>
 
-      <main>
-        <section className="form-section">
-          <h2>Tambah Tugas Baru</h2>
-          <TaskForm onAddTask={handleAddTask} />
-        </section>
+      <section className="kartu">
+        <h2>Tambah Tugas Baru</h2>
+        <TaskForm onAddTask={handleAddTask} />
+      </section>
 
-        <section className="task-section">
-          <h2>Daftar Tugas</h2>
-
-          {tasks.length === 0 ? (
-            <p className="empty-message">
-              Belum ada tugas. Silakan tambahkan tugas baru.
-            </p>
-          ) : (
-            <div className="task-list">
-              {tasks.map((task) => (
-                <div className="task-card" key={task.id}>
-                  <h3>{task.title}</h3>
-                  <span className={`priority ${task.priority.toLowerCase()}`}>
-                    {task.priority}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      </main>
-
-      <footer>
-        <p>© 2026 My Kanban Board | Praktikum Pemrograman Web</p>
-      </footer>
+      <section className="kartu">
+        <h2>Daftar Tugas</h2>
+        <TaskList
+          tasks={tasks}
+          onToggleTask={handleToggleTask}
+          onDeleteTask={handleDeleteTask}
+        />
+      </section>
     </div>
   );
 }
