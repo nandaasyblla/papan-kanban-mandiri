@@ -2,17 +2,48 @@ import { useState } from 'react';
 
 function TaskList({ tasks, onToggleTask, onDeleteTask }) {
   const [filter, setFilter] = useState('Semua');
+  const [search, setSearch] = useState('');
 
+  // Filter berdasarkan status tugas
   const filteredTasks = tasks.filter((task) => {
     if (filter === 'Aktif') return !task.completed;
     if (filter === 'Selesai') return task.completed;
     return true;
   });
 
-  const completedCount = tasks.filter((t) => t.completed).length;
+  // Filter berdasarkan kata kunci judul
+  const searchedTasks = filteredTasks.filter((task) =>
+    task.title.toLowerCase().includes(search.trim().toLowerCase())
+  );
+
+  const completedCount = tasks.filter(
+    (task) => task.completed
+  ).length;
 
   return (
     <div>
+      {/* Search Bar */}
+      <div className="pencarian">
+        <input
+          type="text"
+          className="input input-search"
+          placeholder="Cari tugas berdasarkan judul..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        {search && (
+          <button
+            type="button"
+            className="tombol tombol-reset"
+            onClick={() => setSearch('')}
+          >
+            Reset
+          </button>
+        )}
+      </div>
+
+      {/* Filter Status */}
       <div
         className="baris"
         style={{
@@ -40,13 +71,16 @@ function TaskList({ tasks, onToggleTask, onDeleteTask }) {
         </span>
       </div>
 
-      {filteredTasks.length === 0 ? (
+      {/* Daftar Tugas */}
+      {searchedTasks.length === 0 ? (
         <p className="kosong">
-          Tidak ada tugas pada kategori ini.
+          {search.trim()
+            ? 'Tugas tidak ditemukan.'
+            : 'Tidak ada tugas pada kategori ini.'}
         </p>
       ) : (
         <ul className="daftar-tugas">
-          {filteredTasks.map((task) => (
+          {searchedTasks.map((task) => (
             <li key={task.id} className="item-tugas">
               <input
                 type="checkbox"
